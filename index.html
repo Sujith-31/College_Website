@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excellence College — NAAC A++ Accredited</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Excellence College — A premier NAAC A++ accredited institution committed to academic excellence, innovation and holistic development since 1995.">
+  <meta name="keywords" content="Excellence College, engineering, admissions, NAAC A++, Tamil Nadu">
+  <meta property="og:title" content="Excellence College — Shape Your Future">
+  <meta property="og:description" content="Premier institution committed to academic excellence and holistic development.">
+  <meta property="og:type" content="website">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+/* ===========================
+   ANNOUNCEMENT BAR
+=========================== */
+.announce-bar {
+  background: linear-gradient(90deg, #C9922A, #B07E20, #C9922A);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+  color: #fff;
+  text-align: center;
+  padding: 10px 40px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 200;
+}
+.announce-bar a { color: #fff; text-decoration: underline; margin-left: 8px; }
+.announce-close {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: #fff; font-size: 1.1rem;
+  cursor: pointer; opacity: 0.8; line-height: 1;
+}
+@keyframes shimmer { to { background-position: 200% center; } }
+
+/* ===========================
+   MOBILE NAV DRAWER
+=========================== */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--gold-light); border-radius: 2px;
+  transition: all 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+.drawer-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  z-index: 150; backdrop-filter: blur(3px);
+}
+.drawer-overlay.open { display: block; }
+.drawer {
+  position: fixed; top: 0; right: -300px; width: 280px; height: 100vh;
+  background: #0B1F3A; z-index: 160; transition: right 0.35s ease;
+  padding: 80px 30px 40px; display: flex; flex-direction: column; gap: 6px;
+}
+.drawer.open { right: 0; }
+.drawer a {
+  color: rgba(255,255,255,0.85); text-decoration: none; font-size: 1rem;
+  font-weight: 500; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: color 0.2s;
+}
+.drawer a:hover { color: var(--gold-light); }
+.drawer-btn {
+  margin-top: 20px; background: var(--gold); color: #fff; border: none;
+  padding: 13px; border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+}
+
+/* ===========================
+   PHOTO GALLERY / HERO IMAGE SLIDER
+=========================== */
+.hero-slider {
+  position: absolute; inset: 0; overflow: hidden; z-index: 0;
+}
+.hero-slide {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: 0; transition: opacity 1.2s ease;
+}
+.hero-slide.active { opacity: 1; }
+.hero-slide:nth-child(1) {
+  background-image: linear-gradient(135deg,rgba(11,31,58,0.85) 0%,rgba(26,58,107,0.75) 100%),
+    url('https://images.unsplash.com/photo-1562774053-701939374585?w=1400&q=80');
+}
+.hero-slide:nth-child(2) {
+  background-image: linear-gradient(135deg,rgba(11,31,58,0.85) 0%,rgba(26,58,107,0.75) 100%),
+    url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1400&q=80');
+}
+.hero-slide:nth-child(3) {
+  background-image: linear-gradient(135deg,rgba(11,31,58,0.85) 0%,rgba(26,58,107,0.75) 100%),
+    url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1400&q=80');
+}
+.slider-dots {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; z-index: 2;
+}
+.slider-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s;
+}
+.slider-dot.active { background: var(--gold); width: 22px; border-radius: 4px; }
+
+/* ===========================
+   VIRTUAL TOUR / VIDEO SECTION
+=========================== */
+.virtual-tour {
+  background: var(--navy); padding: 80px 5%; text-align: center; color: #fff;
+}
+.virtual-tour .section-title { color: #fff; margin-bottom: 16px; }
+.virtual-tour .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto 40px; }
+.tour-embed {
+  max-width: 900px; margin: 0 auto; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5); position: relative;
+}
+.tour-embed iframe { display: block; width: 100%; height: 500px; border: 0; }
+.tour-placeholder {
+  width: 100%; height: 500px;
+  background: linear-gradient(135deg,#1a3a6b,#0B1F3A);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 20px; border-radius: 16px;
+}
+.tour-play {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--gold); display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; cursor: pointer; transition: transform 0.2s;
+  box-shadow: 0 0 0 16px rgba(201,146,42,0.15);
+}
+.tour-play:hover { transform: scale(1.1); }
+.tour-placeholder p { color: rgba(255,255,255,0.7); font-size: 1rem; }
+
+/* ===========================
+   COURSES PAGE / FILTER
+=========================== */
+#courses { padding: 80px 5%; }
+.filter-bar {
+  display: flex; gap: 10px; flex-wrap: wrap; margin: 40px 0 30px;
+  justify-content: center;
+}
+.filter-btn {
+  padding: 8px 22px; border-radius: 100px;
+  border: 1.5px solid #E2E8F0; background: #fff;
+  font-size: 0.83rem; font-weight: 500; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; color: var(--text);
+  transition: all 0.2s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--navy); color: #fff; border-color: var(--navy);
+}
+.courses-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+}
+.course-card {
+  background: #fff; border: 1.5px solid #E2E8F0; border-radius: 14px;
+  padding: 28px 24px; transition: all 0.25s; position: relative; overflow: hidden;
+}
+.course-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.25s;
+}
+.course-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.1); transform: translateY(-4px); }
+.course-card:hover::before { transform: scaleX(1); }
+.course-card[data-dept]:not([style*="none"]) { display: block; }
+.course-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.course-icon { font-size: 1.8rem; }
+.course-duration {
+  font-size: 0.72rem; font-weight: 600; color: var(--gold);
+  background: rgba(201,146,42,0.1); padding: 3px 10px; border-radius: 100px;
+  border: 1px solid rgba(201,146,42,0.2);
+}
+.course-name { font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 6px; }
+.course-degree { font-size: 0.78rem; color: var(--gray); margin-bottom: 10px; }
+.course-desc { font-size: 0.84rem; color: var(--gray); line-height: 1.5; margin-bottom: 14px; }
+.course-fee {
+  font-size: 0.82rem; font-weight: 600; color: var(--navy);
+  background: var(--light); padding: 6px 12px; border-radius: 6px;
+  display: inline-block;
+}
+
+/* ===========================
+   SYLLABUS SECTION
+=========================== */
+#syllabus { background: var(--cream); padding: 80px 5%; }
+.syllabus-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 40px; }
+.syllabus-card {
+  background: #fff; border-radius: 14px; padding: 24px;
+  border: 1.5px solid #E2E8F0; transition: all 0.2s;
+}
+.syllabus-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+.syllabus-dept { font-weight: 700; font-size: 0.95rem; color: var(--navy); margin-bottom: 12px; }
+.semester-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.sem-tab {
+  padding: 4px 12px; border-radius: 100px; font-size: 0.72rem; font-weight: 600;
+  border: 1.5px solid #E2E8F0; cursor: pointer; background: #fff; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.sem-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.syllabus-subjects { list-style: none; }
+.syllabus-subjects li {
+  font-size: 0.82rem; color: var(--gray); padding: 5px 0;
+  border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 8px;
+}
+.syllabus-subjects li::before { content: '▸'; color: var(--gold); font-size: 0.7rem; }
+.syllabus-dl {
+  display: block; margin-top: 14px; text-align: center;
+  background: var(--navy); color: #fff; padding: 9px; border-radius: 8px;
+  text-decoration: none; font-size: 0.82rem; font-weight: 600; transition: background 0.2s;
+}
+.syllabus-dl:hover { background: var(--gold); }
+
+/* ===========================
+   FACULTY PROFILES
+=========================== */
+#faculty { padding: 80px 5%; }
+.faculty-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; margin-top: 40px; }
+.faculty-card {
+  background: #fff; border-radius: 14px; overflow: hidden;
+  border: 1.5px solid #E2E8F0; text-align: center; transition: all 0.25s;
+}
+.faculty-card:hover { box-shadow: 0 10px 36px rgba(0,0,0,0.12); transform: translateY(-4px); }
+.faculty-photo {
+  width: 100%; height: 180px;
+  background: linear-gradient(135deg, var(--navy), #1a3a6b);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; position: relative; overflow: hidden;
+}
+.faculty-photo img { width: 100%; height: 100%; object-fit: cover; }
+.faculty-body { padding: 18px 16px; }
+.faculty-name { font-weight: 700; font-size: 0.95rem; color: var(--navy); }
+.faculty-title { font-size: 0.78rem; color: var(--gold); font-weight: 600; margin: 3px 0; }
+.faculty-dept { font-size: 0.77rem; color: var(--gray); margin-bottom: 10px; }
+.faculty-tags { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.faculty-tag {
+  font-size: 0.68rem; padding: 2px 8px; border-radius: 100px;
+  background: var(--light); color: var(--navy); font-weight: 500;
+}
+.faculty-pubs { font-size: 0.75rem; color: var(--gray); margin-top: 8px; }
+
+/* ===========================
+   REGISTRATION FORM
+=========================== */
+#registration { background: var(--cream); padding: 80px 5%; }
+.reg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; margin-top: 40px; }
+.reg-form { background: #fff; border-radius: 16px; padding: 40px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block; font-size: 0.82rem; font-weight: 600; color: var(--navy);
+  margin-bottom: 6px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 11px 14px; border: 1.5px solid #E2E8F0; border-radius: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--text);
+  transition: border-color 0.2s; outline: none; background: #fff;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--gold);
+}
+.form-group input.error { border-color: #ef4444; }
+.form-error { font-size: 0.75rem; color: #ef4444; margin-top: 4px; display: none; }
+.form-group textarea { resize: vertical; min-height: 90px; }
+.form-submit {
+  width: 100%; padding: 14px; background: var(--navy); color: #fff;
+  border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s;
+}
+.form-submit:hover { background: var(--gold); }
+.form-success {
+  display: none; text-align: center; padding: 30px;
+  background: #ecfdf5; border-radius: 12px; margin-top: 16px;
+}
+.form-success .success-icon { font-size: 3rem; margin-bottom: 12px; }
+.form-success h3 { color: #065f46; font-size: 1.1rem; }
+.form-success p { color: #047857; font-size: 0.88rem; margin-top: 6px; }
+.reg-info { padding: 20px 0; }
+.reg-info h3 { font-family: 'Playfair Display',serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 16px; }
+.reg-steps-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.reg-step-item { display: flex; gap: 14px; align-items: flex-start; }
+.reg-step-num {
+  min-width: 32px; height: 32px; border-radius: 50%;
+  background: var(--gold); color: #fff; font-weight: 700; font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.reg-step-text strong { font-size: 0.9rem; color: var(--navy); display: block; }
+.reg-step-text span { font-size: 0.82rem; color: var(--gray); }
+
+/* ===========================
+   DOCUMENT UPLOAD
+=========================== */
+#documents { padding: 80px 5%; }
+.doc-upload-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 40px; }
+.doc-upload-card {
+  background: #fff; border: 2px dashed #E2E8F0; border-radius: 14px;
+  padding: 28px 20px; text-align: center; transition: all 0.2s;
+  cursor: pointer;
+}
+.doc-upload-card:hover, .doc-upload-card.uploaded { border-color: var(--gold); background: rgba(201,146,42,0.03); }
+.doc-upload-card.uploaded { background: rgba(16,185,129,0.05); border-color: #10b981; border-style: solid; }
+.doc-icon { font-size: 2.2rem; margin-bottom: 12px; }
+.doc-name { font-weight: 600; font-size: 0.9rem; color: var(--navy); margin-bottom: 4px; }
+.doc-hint { font-size: 0.77rem; color: var(--gray); margin-bottom: 14px; }
+.doc-input { display: none; }
+.doc-btn {
+  display: inline-block; padding: 8px 20px; border-radius: 8px;
+  background: var(--light); color: var(--navy); font-size: 0.8rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; font-family: 'DM Sans',sans-serif; border: none;
+}
+.doc-btn:hover { background: var(--navy); color: #fff; }
+.doc-status {
+  margin-top: 10px; font-size: 0.78rem; font-weight: 600;
+  color: #10b981; display: none;
+}
+
+/* ===========================
+   ELIGIBILITY CHECKER
+=========================== */
+#eligibility { background: var(--navy); padding: 80px 5%; color: #fff; }
+#eligibility .section-title { color: #fff; }
+#eligibility .section-sub { color: rgba(255,255,255,0.65); margin: 0 auto 40px; }
+.eligibility-box {
+  max-width: 700px; margin: 0 auto; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 40px;
+}
+.eligibility-box .form-group label { color: rgba(255,255,255,0.85); }
+.eligibility-box input, .eligibility-box select {
+  background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #fff;
+}
+.eligibility-box input::placeholder { color: rgba(255,255,255,0.4); }
+.check-btn {
+  width: 100%; padding: 14px; background: var(--gold); color: #fff;
+  border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; margin-top: 8px;
+}
+.check-btn:hover { background: #B07E20; }
+.eligibility-result {
+  margin-top: 24px; padding: 20px; border-radius: 12px;
+  display: none; text-align: center;
+}
+.eligibility-result.eligible { background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); }
+.eligibility-result.not-eligible { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); }
+.eligibility-result h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.eligibility-result.eligible h3 { color: #6ee7b7; }
+.eligibility-result.not-eligible h3 { color: #fca5a5; }
+.eligibility-result p { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+
+/* ===========================
+   FEE STRUCTURE
+=========================== */
+#fees { padding: 80px 5%; }
+.fees-tabs { display: flex; gap: 10px; margin: 30px 0; flex-wrap: wrap; }
+.fee-tab {
+  padding: 9px 22px; border-radius: 100px; border: 1.5px solid #E2E8F0;
+  background: #fff; font-size: 0.83rem; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans',sans-serif; color: var(--text); transition: all 0.2s;
+}
+.fee-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.fee-table-wrap { overflow-x: auto; }
+.fee-table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+.fee-table th {
+  background: var(--navy); color: #fff; padding: 14px 18px;
+  text-align: left; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.5px;
+}
+.fee-table td { padding: 13px 18px; font-size: 0.87rem; border-bottom: 1px solid #f0f0f0; }
+.fee-table tr:last-child td { border-bottom: none; }
+.fee-table tr:nth-child(even) td { background: var(--light); }
+.fee-table .total td { font-weight: 700; color: var(--navy); background: rgba(201,146,42,0.08); }
+
+/* ===========================
+   SCHOLARSHIPS
+=========================== */
+#scholarships { background: var(--cream); padding: 80px 5%; }
+.scholarship-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 40px; }
+.scholarship-card {
+  background: #fff; border-radius: 14px; padding: 28px 24px;
+  border: 1.5px solid #E2E8F0; transition: all 0.25s; position: relative;
+}
+.scholarship-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.1); transform: translateY(-3px); }
+.scholarship-badge {
+  position: absolute; top: 16px; right: 16px;
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 100px; letter-spacing: 0.5px;
+}
+.badge-merit { background: rgba(201,146,42,0.15); color: var(--gold); }
+.badge-govt { background: rgba(11,31,58,0.1); color: var(--navy); }
+.badge-sports { background: rgba(16,185,129,0.12); color: #059669; }
+.scholarship-icon { font-size: 2rem; margin-bottom: 14px; }
+.scholarship-name { font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 6px; }
+.scholarship-amount { font-size: 1.2rem; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+.scholarship-desc { font-size: 0.83rem; color: var(--gray); line-height: 1.5; }
+.scholarship-criteria { margin-top: 12px; font-size: 0.78rem; color: var(--navy); font-weight: 600; }
+
+/* ===========================
+   ONLINE PAYMENT
+=========================== */
+#payment { padding: 80px 5%; }
+.payment-box {
+  max-width: 600px; margin: 40px auto 0;
+  background: #fff; border-radius: 16px; padding: 40px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08); border: 1.5px solid #E2E8F0;
+}
+.payment-methods { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+.pay-method {
+  flex: 1; min-width: 100px; border: 2px solid #E2E8F0; border-radius: 10px;
+  padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.2s;
+}
+.pay-method.selected { border-color: var(--gold); background: rgba(201,146,42,0.05); }
+.pay-method .pay-icon { font-size: 1.5rem; margin-bottom: 4px; }
+.pay-method span { font-size: 0.75rem; font-weight: 600; color: var(--navy); display: block; }
+.pay-btn {
+  width: 100%; padding: 15px; background: linear-gradient(135deg, var(--navy), #1a3a6b);
+  color: #fff; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 700;
+  cursor: pointer; font-family: 'DM Sans',sans-serif; margin-top: 20px;
+  transition: opacity 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.pay-btn:hover { opacity: 0.9; }
+.pay-secure {
+  text-align: center; font-size: 0.75rem; color: var(--gray);
+  margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+
+/* ===========================
+   EVENTS CALENDAR
+=========================== */
+#events { background: var(--cream); padding: 80px 5%; }
+.events-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 50px; margin-top: 40px; }
+.mini-cal { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+.cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.cal-month { font-weight: 700; font-size: 1rem; color: var(--navy); font-family: 'Playfair Display',serif; }
+.cal-nav { background: none; border: 1.5px solid #E2E8F0; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
+.cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; }
+.cal-day-label { text-align: center; font-size: 0.7rem; font-weight: 600; color: var(--gray); padding: 4px; }
+.cal-day {
+  text-align: center; font-size: 0.8rem; padding: 8px 4px; border-radius: 6px;
+  cursor: pointer; transition: all 0.15s; color: var(--text);
+}
+.cal-day:hover { background: var(--light); }
+.cal-day.today { background: var(--gold); color: #fff; font-weight: 700; }
+.cal-day.has-event { position: relative; font-weight: 600; color: var(--navy); }
+.cal-day.has-event::after {
+  content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 4px; border-radius: 50%; background: var(--gold);
+}
+.cal-day.other-month { color: #ccc; }
+.events-list { display: flex; flex-direction: column; gap: 16px; }
+.event-item {
+  background: #fff; border-radius: 12px; padding: 18px 20px;
+  display: flex; gap: 16px; align-items: flex-start; border: 1.5px solid #E2E8F0;
+  transition: all 0.2s;
+}
+.event-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.event-date-box {
+  min-width: 48px; height: 54px; background: var(--navy); border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;
+}
+.event-date-d { font-size: 1.2rem; font-weight: 700; line-height: 1; }
+.event-date-m { font-size: 0.65rem; font-weight: 600; opacity: 0.8; text-transform: uppercase; }
+.event-info { flex: 1; }
+.event-name { font-weight: 700; font-size: 0.92rem; color: var(--navy); margin-bottom: 4px; }
+.event-meta { font-size: 0.78rem; color: var(--gray); }
+.event-type {
+  font-size: 0.68rem; font-weight: 600; padding: 2px 10px; border-radius: 100px;
+  display: inline-block; margin-top: 6px;
+}
+.type-fest { background: rgba(201,146,42,0.12); color: var(--gold); }
+.type-exam { background: rgba(239,68,68,0.1); color: #dc2626; }
+.type-workshop { background: rgba(16,185,129,0.1); color: #059669; }
+.type-sport { background: rgba(59,130,246,0.1); color: #2563eb; }
+
+/* ===========================
+   NEWS & NOTICES
+=========================== */
+#news { padding: 80px 5%; }
+.news-ticker {
+  background: var(--navy); color: #fff; padding: 10px 20px;
+  border-radius: 10px; margin-bottom: 36px; display: flex; gap: 16px; align-items: center; overflow: hidden;
+}
+.ticker-label {
+  background: var(--gold); color: #fff; font-size: 0.7rem; font-weight: 700;
+  padding: 4px 12px; border-radius: 100px; white-space: nowrap; text-transform: uppercase;
+}
+.ticker-scroll { flex: 1; overflow: hidden; }
+.ticker-inner { display: flex; gap: 40px; animation: ticker 18s linear infinite; white-space: nowrap; }
+.ticker-inner span { font-size: 0.82rem; opacity: 0.85; }
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.news-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.news-card {
+  background: #fff; border-radius: 14px; overflow: hidden;
+  border: 1.5px solid #E2E8F0; transition: all 0.25s;
+}
+.news-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.1); transform: translateY(-3px); }
+.news-img {
+  height: 150px; background: linear-gradient(135deg, #1a3a6b, var(--navy));
+  display: flex; align-items: center; justify-content: center; font-size: 3rem;
+}
+.news-body { padding: 20px; }
+.news-meta { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+.news-category {
+  font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+  padding: 2px 10px; border-radius: 100px; letter-spacing: 0.5px;
+}
+.cat-result { background: rgba(201,146,42,0.12); color: var(--gold); }
+.cat-event { background: rgba(11,31,58,0.08); color: var(--navy); }
+.cat-achieve { background: rgba(16,185,129,0.12); color: #059669; }
+.news-date { font-size: 0.75rem; color: var(--gray); }
+.news-title { font-weight: 700; font-size: 0.92rem; color: var(--navy); margin-bottom: 8px; line-height: 1.4; }
+.news-excerpt { font-size: 0.82rem; color: var(--gray); line-height: 1.5; }
+.news-read { display: inline-block; margin-top: 12px; font-size: 0.78rem; font-weight: 600; color: var(--gold); text-decoration: none; }
+
+/* ===========================
+   PLACEMENTS
+=========================== */
+#placements { background: var(--cream); padding: 80px 5%; }
+.placement-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin: 40px 0; }
+.placement-stat {
+  background: #fff; border-radius: 14px; padding: 24px; text-align: center;
+  border: 1.5px solid #E2E8F0; transition: all 0.2s;
+}
+.placement-stat:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+.placement-stat-num { font-family: 'Playfair Display',serif; font-size: 2rem; font-weight: 700; color: var(--gold); }
+.placement-stat-label { font-size: 0.8rem; color: var(--gray); margin-top: 4px; }
+.recruiters-section h3 { font-family: 'Playfair Display',serif; font-size: 1.3rem; color: var(--navy); margin-bottom: 20px; }
+.recruiters-logos { display: flex; flex-wrap: wrap; gap: 12px; }
+.recruiter-logo {
+  background: #fff; border: 1.5px solid #E2E8F0; border-radius: 10px;
+  padding: 10px 20px; font-weight: 700; font-size: 0.85rem;
+  color: var(--navy); display: flex; align-items: center; gap: 8px;
+}
+.student-stories { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 40px; }
+.story-card {
+  background: #fff; border-radius: 14px; padding: 24px;
+  border: 1.5px solid #E2E8F0; transition: all 0.2s;
+}
+.story-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+.story-head { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.story-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), #1a3a6b);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold-light); font-weight: 700; font-size: 0.85rem;
+}
+.story-name { font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+.story-role { font-size: 0.75rem; color: var(--gold); font-weight: 600; }
+.story-company { font-size: 0.77rem; color: var(--gray); }
+.story-quote { font-size: 0.83rem; color: var(--gray); line-height: 1.6; font-style: italic; }
+.story-package { font-size: 0.8rem; font-weight: 700; color: #059669; margin-top: 10px; }
+
+/* ===========================
+   CONTACT FORM
+=========================== */
+#contact { padding: 80px 5%; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 40px; align-items: start; }
+.contact-form { background: #fff; border-radius: 16px; padding: 36px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); border: 1.5px solid #E2E8F0; }
+.contact-info { padding: 10px 0; }
+.contact-info-item { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+.contact-icon {
+  width: 44px; height: 44px; border-radius: 10px; background: rgba(201,146,42,0.1);
+  display: flex; align-items: center; justify-content: center; font-size: 1.2rem; min-width: 44px;
+}
+.contact-label { font-weight: 700; font-size: 0.88rem; color: var(--navy); margin-bottom: 2px; }
+.contact-value { font-size: 0.85rem; color: var(--gray); line-height: 1.5; }
+.map-embed { margin-top: 24px; border-radius: 12px; overflow: hidden; border: 1.5px solid #E2E8F0; }
+.map-embed iframe { display: block; width: 100%; height: 250px; border: 0; }
+.map-placeholder {
+  height: 250px; background: linear-gradient(135deg, #e8edf5, #dde4f0);
+  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px;
+}
+.map-placeholder span { font-size: 3rem; }
+.map-placeholder p { font-size: 0.85rem; color: var(--gray); }
+.query-type-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.query-btn {
+  padding: 7px 16px; border-radius: 100px; border: 1.5px solid #E2E8F0;
+  background: #fff; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; font-family: 'DM Sans',sans-serif; color: var(--text);
+}
+.query-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ===========================
+   SOCIAL & WHATSAPP
+=========================== */
+.wa-float {
+  position: fixed; bottom: 30px; right: 30px; z-index: 999;
+  width: 56px; height: 56px; border-radius: 50%; background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4); cursor: pointer;
+  font-size: 1.6rem; transition: transform 0.2s; text-decoration: none;
+  animation: pulse-wa 2s infinite;
+}
+.wa-float:hover { transform: scale(1.1); }
+@keyframes pulse-wa {
+  0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+  50% { box-shadow: 0 4px 30px rgba(37,211,102,0.7); }
+}
+.social-bar {
+  display: flex; gap: 12px; margin-top: 24px;
+}
+.social-icon {
+  width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid #E2E8F0;
+  display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  cursor: pointer; transition: all 0.2s; text-decoration: none; color: var(--text);
+}
+.social-icon:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ===========================
+   COOKIE POPUP
+=========================== */
+.cookie-banner {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 998;
+  background: #fff; border-top: 3px solid var(--gold);
+  padding: 16px 5%; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+  transform: translateY(100%); transition: transform 0.4s ease;
+}
+.cookie-banner.show { transform: translateY(0); }
+.cookie-text { flex: 1; font-size: 0.84rem; color: var(--gray); }
+.cookie-text a { color: var(--gold); }
+.cookie-btns { display: flex; gap: 10px; }
+.cookie-accept {
+  padding: 9px 22px; background: var(--gold); color: #fff; border: none;
+  border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans',sans-serif;
+}
+.cookie-decline {
+  padding: 9px 22px; background: #fff; color: var(--gray); border: 1.5px solid #E2E8F0;
+  border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans',sans-serif;
+}
+
+/* ===========================
+   GALLERY SECTION
+=========================== */
+#gallery { padding: 80px 5%; }
+.gallery-filter { display: flex; gap: 10px; flex-wrap: wrap; margin: 30px 0; }
+.gal-filter-btn {
+  padding: 7px 20px; border-radius: 100px; border: 1.5px solid #E2E8F0;
+  background: #fff; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; font-family: 'DM Sans',sans-serif; color: var(--text);
+}
+.gal-filter-btn.active, .gal-filter-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.gallery-masonry { columns: 3; gap: 16px; }
+.gallery-item {
+  break-inside: avoid; margin-bottom: 16px; border-radius: 12px; overflow: hidden;
+  position: relative; cursor: pointer;
+}
+.gallery-item img { width: 100%; display: block; transition: transform 0.3s; }
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-overlay {
+  position: absolute; inset: 0; background: rgba(11,31,58,0.6);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s; font-size: 1.5rem; color: #fff;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-placeholder {
+  background: linear-gradient(135deg, #1a3a6b, #0B1F3A);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem; color: rgba(255,255,255,0.3);
+}
+.gallery-placeholder.h1 { height: 200px; }
+.gallery-placeholder.h2 { height: 140px; }
+.gallery-placeholder.h3 { height: 240px; }
+
+/* ===========================
+   BACK TO TOP
+=========================== */
+.back-top {
+  position: fixed; bottom: 100px; right: 30px; z-index: 997;
+  width: 44px; height: 44px; border-radius: 50%; background: var(--navy);
+  color: #fff; border: none; cursor: pointer; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transform: translateY(10px); transition: all 0.3s;
+  box-shadow: 0 4px 16px rgba(11,31,58,0.3);
+}
+.back-top.show { opacity: 1; transform: translateY(0); }
+
+/* ===========================
+   SHARED SECTION STYLES (keep existing)
+=========================== */
+section { padding: 80px 5%; }
+.section-tag {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  color: var(--navy); line-height: 1.2; margin-bottom: 16px;
+}
+.section-sub { color: var(--gray); font-size: 1rem; line-height: 1.7; max-width: 560px; }
+.text-center { text-align: center; }
+.text-center .section-sub { margin: 0 auto; }
+
+/* PAGE SCROLL ANIMATION */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE ADDITIONS */
+@media (max-width: 1024px) {
+  .courses-grid { grid-template-columns: repeat(2,1fr); }
+  .faculty-grid { grid-template-columns: repeat(2,1fr); }
+  .doc-upload-grid { grid-template-columns: repeat(2,1fr); }
+  .scholarship-grid { grid-template-columns: repeat(2,1fr); }
+  .student-stories { grid-template-columns: repeat(2,1fr); }
+  .syllabus-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .courses-grid { grid-template-columns: 1fr; }
+  .faculty-grid { grid-template-columns: repeat(2,1fr); }
+  .reg-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .events-layout { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .placement-stats { grid-template-columns: repeat(2,1fr); }
+  .student-stories { grid-template-columns: 1fr; }
+  .scholarship-grid { grid-template-columns: 1fr; }
+  .syllabus-grid { grid-template-columns: 1fr; }
+  .doc-upload-grid { grid-template-columns: 1fr; }
+  .gallery-masonry { columns: 2; }
+  .news-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .gallery-masonry { columns: 1; }
+  .placement-stats { grid-template-columns: 1fr 1fr; }
+  .faculty-grid { grid-template-columns: 1fr 1fr; }
+}
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce-bar" id="announceBar">
+  🎓 Admissions open for 2025–26 — Last date to apply: <strong>30 June 2025</strong>
+  <a href="#registration">Apply Now →</a>
+  <button class="announce-close" onclick="document.getElementById('announceBar').style.display='none'">✕</button>
+</div>
+
+<!-- NAVIGATION -->
+<nav style="position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,31,58,0.97);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;">
+  <div style="font-family:'Playfair Display',serif;color:#F0C96B;font-size:1.35rem;font-weight:700;">Excellence <span style="color:#fff;font-weight:400;">College</span></div>
+  <ul style="display:flex;gap:1.6rem;list-style:none;" class="nav-links-desktop">
+    <li><a href="#about" style="color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.87rem;font-weight:500;transition:color .2s;" onmouseover="this.style.color='#F0C96B'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">About</a></li>
+    <li><a href="#courses" style="color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.87rem;font-weight:500;" onmouseover="this.style.color='#F0C96B'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Courses</a></li>
+    <li><a href="#faculty" style="color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.87rem;font-weight:500;" onmouseover="this.style.color='#F0C96B'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Faculty</a></li>
+    <li><a href="#registration" style="color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.87rem;font-weight:500;" onmouseover="this.style.color='#F0C96B'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Admissions</a></li>
+    <li><a href="#placements" style="color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.87rem;font-weight:500;" onmouseover="this.style.color='#F0C96B'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Placements</a></li>
+    <li><a href="#events" style="color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.87rem;font-weight:500;" onmouseover="this.style.color='#F0C96B'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Events</a></li>
+    <li><a href="#contact" style="color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.87rem;font-weight:500;" onmouseover="this.style.color='#F0C96B'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <button class="nav-btn" onclick="location.href='#registration'" style="background:#C9922A;color:#fff;border:none;padding:9px 22px;border-radius:6px;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">Apply Now</button>
+    <button class="hamburger" id="hamburger" onclick="toggleDrawer()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+<div class="drawer" id="drawer">
+  <a href="#about" onclick="toggleDrawer()">About</a>
+  <a href="#courses" onclick="toggleDrawer()">Courses</a>
+  <a href="#syllabus" onclick="toggleDrawer()">Syllabus</a>
+  <a href="#faculty" onclick="toggleDrawer()">Faculty</a>
+  <a href="#registration" onclick="toggleDrawer()">Admissions</a>
+  <a href="#eligibility" onclick="toggleDrawer()">Check Eligibility</a>
+  <a href="#fees" onclick="toggleDrawer()">Fees</a>
+  <a href="#scholarships" onclick="toggleDrawer()">Scholarships</a>
+  <a href="#placements" onclick="toggleDrawer()">Placements</a>
+  <a href="#events" onclick="toggleDrawer()">Events</a>
+  <a href="#news" onclick="toggleDrawer()">News</a>
+  <a href="#gallery" onclick="toggleDrawer()">Gallery</a>
+  <a href="#contact" onclick="toggleDrawer()">Contact</a>
+  <button class="drawer-btn" onclick="location.href='#registration';toggleDrawer()">Apply for 2025 Batch</button>
+</div>
+
+<!-- HERO SECTION WITH SLIDER -->
+<section style="min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 5% 80px;position:relative;overflow:hidden;">
+  <div class="hero-slider">
+    <div class="hero-slide active"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+  </div>
+  <div style="position:relative;z-index:1;max-width:800px;">
+    <div style="display:inline-block;background:rgba(201,146,42,0.2);border:1px solid rgba(201,146,42,0.5);color:#F0C96B;padding:6px 18px;border-radius:100px;font-size:0.8rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;">Est. 1995 · NAAC A++ Accredited</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4rem);color:#fff;line-height:1.2;margin-bottom:20px;">Shape Your Future at<br><em style="color:#F0C96B;font-style:normal;">Excellence College</em></h1>
+    <p style="color:rgba(255,255,255,0.75);font-size:1.1rem;line-height:1.7;margin-bottom:40px;max-width:580px;margin-left:auto;margin-right:auto;">A premier institution committed to academic excellence, innovation and holistic development. Empowering the next generation of leaders and thinkers.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="#registration" style="background:#C9922A;color:#fff;border:none;padding:14px 32px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;display:inline-block;">Explore Admissions</a>
+      <a href="#courses" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.4);padding:14px 32px;border-radius:8px;font-size:0.95rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;display:inline-block;">Our Programmes</a>
+    </div>
+  </div>
+  <div class="slider-dots" id="sliderDots">
+    <div class="slider-dot active" onclick="goToSlide(0)"></div>
+    <div class="slider-dot" onclick="goToSlide(1)"></div>
+    <div class="slider-dot" onclick="goToSlide(2)"></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div style="background:#C9922A;padding:40px 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;">
+  <div style="text-align:center;padding:20px;"><div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:#0B1F3A;">5,000+</div><div style="font-size:0.82rem;font-weight:500;color:rgba(11,31,58,0.75);margin-top:4px;">Students Enrolled</div></div>
+  <div style="text-align:center;padding:20px;"><div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:#0B1F3A;">200+</div><div style="font-size:0.82rem;font-weight:500;color:rgba(11,31,58,0.75);margin-top:4px;">Faculty Members</div></div>
+  <div style="text-align:center;padding:20px;"><div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:#0B1F3A;">95%</div><div style="font-size:0.82rem;font-weight:500;color:rgba(11,31,58,0.75);margin-top:4px;">Placement Rate</div></div>
+  <div style="text-align:center;padding:20px;"><div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:#0B1F3A;">30+</div><div style="font-size:0.82rem;font-weight:500;color:rgba(11,31,58,0.75);margin-top:4px;">Global MoUs</div></div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section class="reveal" id="about" style="background:#FAF7F2;padding:80px 5%;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+    <div>
+      <div class="section-tag">Who We Are</div>
+      <h2 class="section-title">Excellence in Education Since 1995</h2>
+      <p style="color:#64748B;font-size:1rem;line-height:1.7;max-width:520px;">We are a NAAC A++ accredited institution dedicated to nurturing talent, fostering curiosity and producing graduates who make a difference in the world.</p>
+      <div style="display:flex;flex-direction:column;gap:20px;margin-top:28px;">
+        <div style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="width:44px;height:44px;min-width:44px;border-radius:10px;background:rgba(201,146,42,0.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🏆</div>
+          <div><div style="font-weight:600;font-size:0.95rem;color:#0B1F3A;margin-bottom:4px;">Experienced Faculty</div><div style="font-size:0.87rem;color:#64748B;line-height:1.5;">200+ highly qualified professors with industry & research experience.</div></div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="width:44px;height:44px;min-width:44px;border-radius:10px;background:rgba(201,146,42,0.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🔬</div>
+          <div><div style="font-weight:600;font-size:0.95rem;color:#0B1F3A;margin-bottom:4px;">Research & Innovation</div><div style="font-size:0.87rem;color:#64748B;line-height:1.5;">State-of-the-art labs driving cutting-edge discoveries.</div></div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="width:44px;height:44px;min-width:44px;border-radius:10px;background:rgba(201,146,42,0.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🌐</div>
+          <div><div style="font-weight:600;font-size:0.95rem;color:#0B1F3A;margin-bottom:4px;">Global Exposure</div><div style="font-size:0.87rem;color:#64748B;line-height:1.5;">MoUs with 30+ international universities & global internships.</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#1a3a6b,#0B1F3A);height:400px;display:flex;align-items:center;justify-content:center;position:relative;">
+      <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=700&q=80" alt="Campus" style="width:100%;height:100%;object-fit:cover;opacity:0.7;">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;">
+        <div style="width:90px;height:90px;border:3px solid #C9922A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:rgba(11,31,58,0.5);">🏛️</div>
+        <div style="color:#F0C96B;font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;">Our Campus</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY SECTION -->
+<section id="gallery" class="reveal">
+  <div class="text-center">
+    <div class="section-tag">Campus Life</div>
+    <h2 class="section-title">Photo Gallery</h2>
+    <p class="section-sub">Glimpses of our vibrant campus, events, labs and student life.</p>
+  </div>
+  <div class="gallery-filter">
+    <button class="gal-filter-btn active" onclick="filterGallery('all',this)">All</button>
+    <button class="gal-filter-btn" onclick="filterGallery('campus',this)">Campus</button>
+    <button class="gal-filter-btn" onclick="filterGallery('events',this)">Events</button>
+    <button class="gal-filter-btn" onclick="filterGallery('labs',this)">Labs</button>
+    <button class="gal-filter-btn" onclick="filterGallery('sports',this)">Sports</button>
+  </div>
+  <div class="gallery-masonry">
+    <div class="gallery-item" data-cat="campus"><div class="gallery-placeholder h1">🏛️</div><div class="gallery-overlay">🔍</div></div>
+    <div class="gallery-item" data-cat="events"><div class="gallery-placeholder h2">🎓</div><div class="gallery-overlay">🔍</div></div>
+    <div class="gallery-item" data-cat="labs"><div class="gallery-placeholder h3">🔬</div><div class="gallery-overlay">🔍</div></div>
+    <div class="gallery-item" data-cat="sports"><div class="gallery-placeholder h2">🏆</div><div class="gallery-overlay">🔍</div></div>
+    <div class="gallery-item" data-cat="campus"><div class="gallery-placeholder h3">🌿</div><div class="gallery-overlay">🔍</div></div>
+    <div class="gallery-item" data-cat="events"><div class="gallery-placeholder h1">🎤</div><div class="gallery-overlay">🔍</div></div>
+    <div class="gallery-item" data-cat="labs"><div class="gallery-placeholder h2">💻</div><div class="gallery-overlay">🔍</div></div>
+    <div class="gallery-item" data-cat="sports"><div class="gallery-placeholder h1">⚽</div><div class="gallery-overlay">🔍</div></div>
+    <div class="gallery-item" data-cat="campus"><div class="gallery-placeholder h2">📚</div><div class="gallery-overlay">🔍</div></div>
+  </div>
+</section>
+
+<!-- VIRTUAL TOUR -->
+<div class="virtual-tour reveal">
+  <div class="section-tag" style="color:#F0C96B;">Virtual Tour</div>
+  <h2 class="section-title">Explore Our Campus Virtually</h2>
+  <p class="section-sub">Take a 360° virtual walk through our beautiful campus without leaving your home.</p>
+  <div class="tour-embed">
+    <div class="tour-placeholder">
+      <div class="tour-play" onclick="this.innerHTML='⏳'">▶</div>
+      <p>Click to start the virtual campus tour</p>
+      <p style="font-size:0.78rem;opacity:0.6;">Replace with your embedded 360° video or Google Street View iframe</p>
+    </div>
+  </div>
+</div>
+
+<!-- COURSES PAGE -->
+<section id="courses" class="reveal">
+  <div class="text-center">
+    <div class="section-tag">Academics</div>
+    <h2 class="section-title">Our Courses</h2>
+    <p class="section-sub">Filter by department, degree type or duration to find the right programme.</p>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCourses('all',this)">All Programmes</button>
+    <button class="filter-btn" onclick="filterCourses('be',this)">B.E / B.Tech</button>
+    <button class="filter-btn" onclick="filterCourses('me',this)">M.E / M.Tech</button>
+    <button class="filter-btn" onclick="filterCourses('mba',this)">MBA / BBA</button>
+    <button class="filter-btn" onclick="filterCourses('phd',this)">Ph.D</button>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card" data-dept="be me phd">
+      <div class="course-head"><div class="course-icon">💻</div><span class="course-duration">4 Years</span></div>
+      <div class="course-name">Computer Science & Engineering</div>
+      <div class="course-degree">B.E / M.E / Ph.D</div>
+      <div class="course-desc">AI, machine learning, cybersecurity, cloud computing and software engineering with industry-aligned curriculum.</div>
+      <span class="course-fee">₹85,000 / Year</span>
+    </div>
+    <div class="course-card" data-dept="be me phd">
+      <div class="course-head"><div class="course-icon">⚡</div><span class="course-duration">4 Years</span></div>
+      <div class="course-name">Electrical & Electronics</div>
+      <div class="course-degree">B.E / M.E / Ph.D</div>
+      <div class="course-desc">Power systems, embedded systems, VLSI design and smart grid technologies.</div>
+      <span class="course-fee">₹80,000 / Year</span>
+    </div>
+    <div class="course-card" data-dept="be me phd">
+      <div class="course-head"><div class="course-icon">⚙️</div><span class="course-duration">4 Years</span></div>
+      <div class="course-name">Mechanical Engineering</div>
+      <div class="course-degree">B.E / M.E / Ph.D</div>
+      <div class="course-desc">Robotics, CAD/CAM, thermal engineering and advanced manufacturing systems.</div>
+      <span class="course-fee">₹78,000 / Year</span>
+    </div>
+    <div class="course-card" data-dept="be me">
+      <div class="course-head"><div class="course-icon">🧬</div><span class="course-duration">4 Years</span></div>
+      <div class="course-name">Biotechnology</div>
+      <div class="course-degree">B.Tech / M.Tech</div>
+      <div class="course-desc">Genetics, microbiology, bioinformatics and pharmaceutical sciences.</div>
+      <span class="course-fee">₹82,000 / Year</span>
+    </div>
+    <div class="course-card" data-dept="mba">
+      <div class="course-head"><div class="course-icon">📊</div><span class="course-duration">2 Years</span></div>
+      <div class="course-name">Business Administration</div>
+      <div class="course-degree">BBA / MBA</div>
+      <div class="course-desc">Finance, marketing, HR and entrepreneurship with industry mentorship and live projects.</div>
+      <span class="course-fee">₹90,000 / Year</span>
+    </div>
+    <div class="course-card" data-dept="be me">
+      <div class="course-head"><div class="course-icon">🏗️</div><span class="course-duration">4 Years</span></div>
+      <div class="course-name">Civil Engineering</div>
+      <div class="course-degree">B.E / M.E</div>
+      <div class="course-desc">Structural design, environmental engineering and construction management.</div>
+      <span class="course-fee">₹75,000 / Year</span>
+    </div>
+    <div class="course-card" data-dept="be me">
+      <div class="course-head"><div class="course-icon">📡</div><span class="course-duration">4 Years</span></div>
+      <div class="course-name">Electronics & Communication</div>
+      <div class="course-degree">B.E / M.E</div>
+      <div class="course-desc">Signal processing, wireless communication, IoT and antenna design.</div>
+      <span class="course-fee">₹80,000 / Year</span>
+    </div>
+    <div class="course-card" data-dept="be">
+      <div class="course-head"><div class="course-icon">🤖</div><span class="course-duration">4 Years</span></div>
+      <div class="course-name">Artificial Intelligence & Data Science</div>
+      <div class="course-degree">B.E / B.Tech</div>
+      <div class="course-desc">Deep learning, NLP, computer vision, data analytics and generative AI.</div>
+      <span class="course-fee">₹92,000 / Year</span>
+    </div>
+    <div class="course-card" data-dept="phd">
+      <div class="course-head"><div class="course-icon">🎓</div><span class="course-duration">3–5 Years</span></div>
+      <div class="course-name">Doctoral Research Programmes</div>
+      <div class="course-degree">Ph.D — All Departments</div>
+      <div class="course-desc">Full-time and part-time doctoral research across engineering, sciences and management.</div>
+      <span class="course-fee">₹50,000 / Year</span>
+    </div>
+  </div>
+</section>
+
+<!-- SYLLABUS SECTION -->
+<section id="syllabus" class="reveal" style="background:#FAF7F2;">
+  <div class="text-center">
+    <div class="section-tag">Curriculum</div>
+    <h2 class="section-title">Syllabus & Curriculum</h2>
+    <p class="section-sub">Browse semester-wise subjects and download the official PDF syllabus for each department.</p>
+  </div>
+  <div class="syllabus-grid">
+    <div class="syllabus-card">
+      <div class="syllabus-dept">💻 CSE</div>
+      <div class="semester-tabs">
+        <button class="sem-tab active" onclick="switchSem(this,'cse')">Sem 1</button>
+        <button class="sem-tab" onclick="switchSem(this,'cse')">Sem 2</button>
+        <button class="sem-tab" onclick="switchSem(this,'cse')">Sem 3</button>
+        <button class="sem-tab" onclick="switchSem(this,'cse')">Sem 4</button>
+      </div>
+      <ul class="syllabus-subjects">
+        <li>Engineering Mathematics I</li>
+        <li>Programming in C</li>
+        <li>Engineering Physics</li>
+        <li>Engineering Chemistry</li>
+        <li>English for Communication</li>
+      </ul>
+      <a href="#" class="syllabus-dl" onclick="return false;">📄 Download PDF Syllabus</a>
+    </div>
+    <div class="syllabus-card">
+      <div class="syllabus-dept">⚡ EEE</div>
+      <div class="semester-tabs">
+        <button class="sem-tab active" onclick="switchSem(this,'eee')">Sem 1</button>
+        <button class="sem-tab" onclick="switchSem(this,'eee')">Sem 2</button>
+        <button class="sem-tab" onclick="switchSem(this,'eee')">Sem 3</button>
+        <button class="sem-tab" onclick="switchSem(this,'eee')">Sem 4</button>
+      </div>
+      <ul class="syllabus-subjects">
+        <li>Circuits and Networks</li>
+        <li>Electrical Machines I</li>
+        <li>Engineering Mathematics I</li>
+        <li>Electronic Devices</li>
+        <li>Technical English</li>
+      </ul>
+      <a href="#" class="syllabus-dl" onclick="return false;">📄 Download PDF Syllabus</a>
+    </div>
+    <div class="syllabus-card">
+      <div class="syllabus-dept">⚙️ MECH</div>
+      <div class="semester-tabs">
+        <button class="sem-tab active" onclick="switchSem(this,'mech')">Sem 1</button>
+        <button class="sem-tab" onclick="switchSem(this,'mech')">Sem 2</button>
+        <button class="sem-tab" onclick="switchSem(this,'mech')">Sem 3</button>
+        <button class="sem-tab" onclick="switchSem(this,'mech')">Sem 4</button>
+      </div>
+      <ul class="syllabus-subjects">
+        <li>Engineering Mechanics</li>
+        <li>Engineering Graphics</li>
+        <li>Thermodynamics</li>
+        <li>Materials Science</li>
+        <li>Workshop Technology</li>
+      </ul>
+      <a href="#" class="syllabus-dl" onclick="return false;">📄 Download PDF Syllabus</a>
+    </div>
+    <div class="syllabus-card">
+      <div class="syllabus-dept">🏗️ CIVIL</div>
+      <div class="semester-tabs">
+        <button class="sem-tab active" onclick="switchSem(this,'civil')">Sem 1</button>
+        <button class="sem-tab" onclick="switchSem(this,'civil')">Sem 2</button>
+        <button class="sem-tab" onclick="switchSem(this,'civil')">Sem 3</button>
+        <button class="sem-tab" onclick="switchSem(this,'civil')">Sem 4</button>
+      </div>
+      <ul class="syllabus-subjects">
+        <li>Surveying</li>
+        <li>Structural Analysis</li>
+        <li>Fluid Mechanics</li>
+        <li>Soil Mechanics</li>
+        <li>Construction Materials</li>
+      </ul>
+      <a href="#" class="syllabus-dl" onclick="return false;">📄 Download PDF Syllabus</a>
+    </div>
+    <div class="syllabus-card">
+      <div class="syllabus-dept">📊 MBA</div>
+      <div class="semester-tabs">
+        <button class="sem-tab active" onclick="switchSem(this,'mba')">Sem 1</button>
+        <button class="sem-tab" onclick="switchSem(this,'mba')">Sem 2</button>
+        <button class="sem-tab" onclick="switchSem(this,'mba')">Sem 3</button>
+        <button class="sem-tab" onclick="switchSem(this,'mba')">Sem 4</button>
+      </div>
+      <ul class="syllabus-subjects">
+        <li>Management Principles</li>
+        <li>Financial Accounting</li>
+        <li>Business Economics</li>
+        <li>Organisational Behaviour</li>
+        <li>Statistics for Managers</li>
+      </ul>
+      <a href="#" class="syllabus-dl" onclick="return false;">📄 Download PDF Syllabus</a>
+    </div>
+    <div class="syllabus-card">
+      <div class="syllabus-dept">🤖 AI & DS</div>
+      <div class="semester-tabs">
+        <button class="sem-tab active" onclick="switchSem(this,'aids')">Sem 1</button>
+        <button class="sem-tab" onclick="switchSem(this,'aids')">Sem 2</button>
+        <button class="sem-tab" onclick="switchSem(this,'aids')">Sem 3</button>
+        <button class="sem-tab" onclick="switchSem(this,'aids')">Sem 4</button>
+      </div>
+      <ul class="syllabus-subjects">
+        <li>Python Programming</li>
+        <li>Probability & Statistics</li>
+        <li>Data Structures</li>
+        <li>Linear Algebra</li>
+        <li>Digital Fundamentals</li>
+      </ul>
+      <a href="#" class="syllabus-dl" onclick="return false;">📄 Download PDF Syllabus</a>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY PROFILES -->
+<section id="faculty" class="reveal">
+  <div class="text-center">
+    <div class="section-tag">Our Team</div>
+    <h2 class="section-title">Faculty Profiles</h2>
+    <p class="section-sub">Meet our world-class faculty with deep expertise in research and industry.</p>
+  </div>
+  <div class="faculty-grid">
+    <div class="faculty-card">
+      <div class="faculty-photo">👨‍🏫</div>
+      <div class="faculty-body">
+        <div class="faculty-name">Dr. Rajesh Kumar</div>
+        <div class="faculty-title">Professor & HOD</div>
+        <div class="faculty-dept">Computer Science & Engineering</div>
+        <div class="faculty-tags">
+          <span class="faculty-tag">AI/ML</span><span class="faculty-tag">Deep Learning</span><span class="faculty-tag">NLP</span>
+        </div>
+        <div class="faculty-pubs">📄 48 Publications · 12 Patents</div>
+      </div>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-photo">👩‍🔬</div>
+      <div class="faculty-body">
+        <div class="faculty-name">Dr. Meena Subramaniam</div>
+        <div class="faculty-title">Associate Professor</div>
+        <div class="faculty-dept">Biotechnology</div>
+        <div class="faculty-tags">
+          <span class="faculty-tag">Genomics</span><span class="faculty-tag">CRISPR</span><span class="faculty-tag">Bioinformatics</span>
+        </div>
+        <div class="faculty-pubs">📄 35 Publications · 5 Patents</div>
+      </div>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-photo">👨‍💼</div>
+      <div class="faculty-body">
+        <div class="faculty-name">Prof. Anand Krishnan</div>
+        <div class="faculty-title">Professor</div>
+        <div class="faculty-dept">Business Administration</div>
+        <div class="faculty-tags">
+          <span class="faculty-tag">Finance</span><span class="faculty-tag">Strategy</span><span class="faculty-tag">FinTech</span>
+        </div>
+        <div class="faculty-pubs">📄 22 Publications · 2 Books</div>
+      </div>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-photo">👩‍💻</div>
+      <div class="faculty-body">
+        <div class="faculty-name">Dr. Priya Nair</div>
+        <div class="faculty-title">Assistant Professor</div>
+        <div class="faculty-dept">Electronics & Communication</div>
+        <div class="faculty-tags">
+          <span class="faculty-tag">VLSI</span><span class="faculty-tag">IoT</span><span class="faculty-tag">5G</span>
+        </div>
+        <div class="faculty-pubs">📄 19 Publications · 3 Patents</div>
+      </div>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-photo">👨‍🔧</div>
+      <div class="faculty-body">
+        <div class="faculty-name">Dr. Suresh Babu</div>
+        <div class="faculty-title">Professor & HOD</div>
+        <div class="faculty-dept">Mechanical Engineering</div>
+        <div class="faculty-tags">
+          <span class="faculty-tag">Robotics</span><span class="faculty-tag">CAD/CAM</span><span class="faculty-tag">FEA</span>
+        </div>
+        <div class="faculty-pubs">📄 41 Publications · 8 Patents</div>
+      </div>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-photo">👩‍🏫</div>
+      <div class="faculty-body">
+        <div class="faculty-name">Dr. Lakshmi Devi</div>
+        <div class="faculty-title">Associate Professor</div>
+        <div class="faculty-dept">Civil Engineering</div>
+        <div class="faculty-tags">
+          <span class="faculty-tag">Structural</span><span class="faculty-tag">Green Build</span><span class="faculty-tag">GIS</span>
+        </div>
+        <div class="faculty-pubs">📄 28 Publications · 1 Patent</div>
+      </div>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-photo">👨‍🎓</div>
+      <div class="faculty-body">
+        <div class="faculty-name">Dr. Karthik Raman</div>
+        <div class="faculty-title">Professor</div>
+        <div class="faculty-dept">Electrical Engineering</div>
+        <div class="faculty-tags">
+          <span class="faculty-tag">Power Systems</span><span class="faculty-tag">Renewables</span>
+        </div>
+        <div class="faculty-pubs">📄 33 Publications · 6 Patents</div>
+      </div>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-photo">👩‍🔭</div>
+      <div class="faculty-body">
+        <div class="faculty-name">Dr. Nithya Ramesh</div>
+        <div class="faculty-title">Assistant Professor</div>
+        <div class="faculty-dept">AI & Data Science</div>
+        <div class="faculty-tags">
+          <span class="faculty-tag">Computer Vision</span><span class="faculty-tag">LLMs</span>
+        </div>
+        <div class="faculty-pubs">📄 15 Publications · 2 Patents</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION FORM -->
+<section id="registration" class="reveal" style="background:#FAF7F2;">
+  <div class="text-center">
+    <div class="section-tag">Admissions 2025</div>
+    <h2 class="section-title">Register Online</h2>
+    <p class="section-sub">Fill in your details below to begin your application for the 2025–26 academic year.</p>
+  </div>
+  <div class="reg-grid">
+    <div class="reg-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" id="firstName" placeholder="Your first name">
+          <div class="form-error" id="firstNameErr">Please enter your first name</div>
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" id="lastName" placeholder="Your last name">
+          <div class="form-error" id="lastNameErr">Please enter your last name</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="regEmail" placeholder="you@email.com">
+        <div class="form-error" id="regEmailErr">Please enter a valid email</div>
+      </div>
+      <div class="form-group">
+        <label>Mobile Number *</label>
+        <input type="tel" id="regPhone" placeholder="+91 99999 99999">
+        <div class="form-error" id="regPhoneErr">Please enter a valid mobile number</div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Programme *</label>
+          <select id="regProg">
+            <option value="">Select Programme</option>
+            <option>B.E Computer Science</option>
+            <option>B.E EEE</option>
+            <option>B.E Mechanical</option>
+            <option>B.E Civil</option>
+            <option>B.E ECE</option>
+            <option>B.Tech AI & DS</option>
+            <option>B.Tech Biotechnology</option>
+            <option>MBA</option>
+            <option>BBA</option>
+            <option>M.E / M.Tech</option>
+            <option>Ph.D</option>
+          </select>
+          <div class="form-error" id="regProgErr">Please select a programme</div>
+        </div>
+        <div class="form-group">
+          <label>12th / UG Percentage *</label>
+          <input type="number" id="regMarks" placeholder="e.g. 85" min="0" max="100">
+          <div class="form-error" id="regMarksErr">Please enter your percentage</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Any specific queries or message</label>
+        <textarea id="regMessage" placeholder="Type your message here..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitRegForm()">Submit Application</button>
+      <div class="form-success" id="regSuccess">
+        <div class="success-icon">🎉</div>
+        <h3>Application Submitted Successfully!</h3>
+        <p>We'll reach out to you within 24 hours on your registered email and mobile.</p>
+      </div>
+    </div>
+    <div class="reg-info">
+      <h3>How Admissions Work</h3>
+      <ul class="reg-steps-list">
+        <li class="reg-step-item"><div class="reg-step-num">01</div><div class="reg-step-text"><strong>Register Online</strong><span>Fill the form with your personal and academic details.</span></div></li>
+        <li class="reg-step-item"><div class="reg-step-num">02</div><div class="reg-step-text"><strong>Submit Documents</strong><span>Upload mark sheets, certificates and required documents.</span></div></li>
+        <li class="reg-step-item"><div class="reg-step-num">03</div><div class="reg-step-text"><strong>Entrance / Interview</strong><span>Appear for the entrance test or counselling session.</span></div></li>
+        <li class="reg-step-item"><div class="reg-step-num">04</div><div class="reg-step-text"><strong>Get Admitted</strong><span>Receive your offer letter and confirm your seat.</span></div></li>
+      </ul>
+      <div style="margin-top:28px;background:#fff;border-radius:12px;padding:20px;border:1.5px solid #E2E8F0;">
+        <div style="font-weight:700;color:#0B1F3A;margin-bottom:10px;">📞 Admission Helpline</div>
+        <div style="font-size:0.88rem;color:#64748B;">Mon – Sat | 9 AM – 5 PM</div>
+        <div style="font-size:1.1rem;font-weight:700;color:#C9922A;margin-top:6px;">+91 99999 99999</div>
+        <div style="font-size:0.84rem;color:#64748B;margin-top:4px;">admissions@excellencecollege.edu</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCUMENT UPLOAD -->
+<section id="documents" class="reveal">
+  <div class="text-center">
+    <div class="section-tag">Step 2</div>
+    <h2 class="section-title">Upload Your Documents</h2>
+    <p class="section-sub">Upload your mark sheets, photo, ID proof and certificates for verification.</p>
+  </div>
+  <div class="doc-upload-grid">
+    <div class="doc-upload-card" id="docCard1" onclick="document.getElementById('doc1').click()">
+      <div class="doc-icon">📋</div>
+      <div class="doc-name">10th Mark Sheet</div>
+      <div class="doc-hint">PDF or image, max 2MB</div>
+      <input type="file" class="doc-input" id="doc1" accept=".pdf,.jpg,.png" onchange="markUploaded('docCard1','docStatus1',this)">
+      <button class="doc-btn">Choose File</button>
+      <div class="doc-status" id="docStatus1">✅ Uploaded successfully</div>
+    </div>
+    <div class="doc-upload-card" id="docCard2" onclick="document.getElementById('doc2').click()">
+      <div class="doc-icon">📄</div>
+      <div class="doc-name">12th Mark Sheet</div>
+      <div class="doc-hint">PDF or image, max 2MB</div>
+      <input type="file" class="doc-input" id="doc2" accept=".pdf,.jpg,.png" onchange="markUploaded('docCard2','docStatus2',this)">
+      <button class="doc-btn">Choose File</button>
+      <div class="doc-status" id="docStatus2">✅ Uploaded successfully</div>
+    </div>
+    <div class="doc-upload-card" id="docCard3" onclick="document.getElementById('doc3').click()">
+      <div class="doc-icon">🪪</div>
+      <div class="doc-name">Aadhaar / ID Proof</div>
+      <div class="doc-hint">PDF or image, max 2MB</div>
+      <input type="file" class="doc-input" id="doc3" accept=".pdf,.jpg,.png" onchange="markUploaded('docCard3','docStatus3',this)">
+      <button class="doc-btn">Choose File</button>
+      <div class="doc-status" id="docStatus3">✅ Uploaded successfully</div>
+    </div>
+    <div class="doc-upload-card" id="docCard4" onclick="document.getElementById('doc4').click()">
+      <div class="doc-icon">🖼️</div>
+      <div class="doc-name">Passport Photo</div>
+      <div class="doc-hint">JPG or PNG, max 500KB</div>
+      <input type="file" class="doc-input" id="doc4" accept=".jpg,.png" onchange="markUploaded('docCard4','docStatus4',this)">
+      <button class="doc-btn">Choose File</button>
+      <div class="doc-status" id="docStatus4">✅ Uploaded successfully</div>
+    </div>
+    <div class="doc-upload-card" id="docCard5" onclick="document.getElementById('doc5').click()">
+      <div class="doc-icon">📜</div>
+      <div class="doc-name">Transfer Certificate</div>
+      <div class="doc-hint">PDF or image, max 2MB</div>
+      <input type="file" class="doc-input" id="doc5" accept=".pdf,.jpg,.png" onchange="markUploaded('docCard5','docStatus5',this)">
+      <button class="doc-btn">Choose File</button>
+      <div class="doc-status" id="docStatus5">✅ Uploaded successfully</div>
+    </div>
+    <div class="doc-upload-card" id="docCard6" onclick="document.getElementById('doc6').click()">
+      <div class="doc-icon">🏅</div>
+      <div class="doc-name">Community / Caste Certificate</div>
+      <div class="doc-hint">PDF or image, max 2MB (if applicable)</div>
+      <input type="file" class="doc-input" id="doc6" accept=".pdf,.jpg,.png" onchange="markUploaded('docCard6','docStatus6',this)">
+      <button class="doc-btn">Choose File</button>
+      <div class="doc-status" id="docStatus6">✅ Uploaded successfully</div>
+    </div>
+  </div>
+</section>
+
+<!-- ELIGIBILITY CHECKER -->
+<section id="eligibility" class="reveal">
+  <div class="text-center">
+    <div class="section-tag" style="color:#F0C96B;">Check Eligibility</div>
+    <h2 class="section-title">Am I Eligible?</h2>
+    <p class="section-sub">Enter your programme and marks to instantly check if you qualify for admission.</p>
+  </div>
+  <div class="eligibility-box">
+    <div class="form-group">
+      <label>Select Programme</label>
+      <select id="eligProg" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#fff;">
+        <option value="" style="background:#0B1F3A;">-- Choose Programme --</option>
+        <option value="be" style="background:#0B1F3A;">B.E / B.Tech (Engineering)</option>
+        <option value="mba" style="background:#0B1F3A;">MBA</option>
+        <option value="bba" style="background:#0B1F3A;">BBA</option>
+        <option value="phd" style="background:#0B1F3A;">Ph.D</option>
+        <option value="me" style="background:#0B1F3A;">M.E / M.Tech</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Your 12th / UG Percentage (%)</label>
+      <input type="number" id="eligMarks" placeholder="e.g. 82" min="0" max="100" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#fff;">
+    </div>
+    <div class="form-group">
+      <label>Stream / Specialisation (for B.E)</label>
+      <select id="eligStream" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#fff;">
+        <option value="science" style="background:#0B1F3A;">Science (PCM)</option>
+        <option value="commerce" style="background:#0B1F3A;">Commerce</option>
+        <option value="arts" style="background:#0B1F3A;">Arts</option>
+      </select>
+    </div>
+    <button class="check-btn" onclick="checkEligibility()">Check My Eligibility →</button>
+    <div class="eligibility-result" id="eligResult">
+      <div id="eligIcon" style="font-size:2rem;margin-bottom:8px;"></div>
+      <h3 id="eligTitle"></h3>
+      <p id="eligDesc"></p>
+    </div>
+  </div>
+</section>
+
+<!-- FEE STRUCTURE -->
+<section id="fees" class="reveal">
+  <div class="section-tag">Finance</div>
+  <h2 class="section-title">Fee Structure</h2>
+  <p class="section-sub">Transparent fee details for all programmes including tuition, hostel and bus fees.</p>
+  <div class="fees-tabs">
+    <button class="fee-tab active" onclick="switchFeeTab('ug',this)">UG Programmes</button>
+    <button class="fee-tab" onclick="switchFeeTab('pg',this)">PG Programmes</button>
+    <button class="fee-tab" onclick="switchFeeTab('hostel',this)">Hostel</button>
+    <button class="fee-tab" onclick="switchFeeTab('bus',this)">Bus / Transport</button>
+  </div>
+  <div class="fee-table-wrap">
+    <table class="fee-table" id="feeTableUg">
+      <thead><tr><th>Programme</th><th>Duration</th><th>Tuition Fee / Year</th><th>Other Fees / Year</th><th>Total / Year</th></tr></thead>
+      <tbody>
+        <tr><td>B.E Computer Science</td><td>4 Years</td><td>₹75,000</td><td>₹10,000</td><td>₹85,000</td></tr>
+        <tr><td>B.E EEE</td><td>4 Years</td><td>₹70,000</td><td>₹10,000</td><td>₹80,000</td></tr>
+        <tr><td>B.E Mechanical</td><td>4 Years</td><td>₹68,000</td><td>₹10,000</td><td>₹78,000</td></tr>
+        <tr><td>B.E Civil</td><td>4 Years</td><td>₹65,000</td><td>₹10,000</td><td>₹75,000</td></tr>
+        <tr><td>B.Tech AI & Data Science</td><td>4 Years</td><td>₹82,000</td><td>₹10,000</td><td>₹92,000</td></tr>
+        <tr><td>BBA</td><td>3 Years</td><td>₹55,000</td><td>₹8,000</td><td>₹63,000</td></tr>
+        <tr class="total"><td colspan="2"><strong>Approximate Total (4 Years)</strong></td><td colspan="3"><strong>₹3,00,000 – ₹3,68,000</strong></td></tr>
+      </tbody>
+    </table>
+    <table class="fee-table" id="feeTablePg" style="display:none">
+      <thead><tr><th>Programme</th><th>Duration</th><th>Tuition Fee / Year</th><th>Other Fees / Year</th><th>Total / Year</th></tr></thead>
+      <tbody>
+        <tr><td>M.E / M.Tech</td><td>2 Years</td><td>₹70,000</td><td>₹8,000</td><td>₹78,000</td></tr>
+        <tr><td>MBA</td><td>2 Years</td><td>₹82,000</td><td>₹8,000</td><td>₹90,000</td></tr>
+        <tr><td>Ph.D (Full-time)</td><td>3–5 Years</td><td>₹42,000</td><td>₹8,000</td><td>₹50,000</td></tr>
+        <tr><td>Ph.D (Part-time)</td><td>4–6 Years</td><td>₹30,000</td><td>₹5,000</td><td>₹35,000</td></tr>
+      </tbody>
+    </table>
+    <table class="fee-table" id="feeTableHostel" style="display:none">
+      <thead><tr><th>Room Type</th><th>Occupancy</th><th>Fee / Year</th><th>Includes</th></tr></thead>
+      <tbody>
+        <tr><td>Standard Room</td><td>3 Sharing</td><td>₹45,000</td><td>Bed, Study table, Wi-Fi</td></tr>
+        <tr><td>Semi-Private</td><td>2 Sharing</td><td>₹60,000</td><td>Attached bath, AC, Wi-Fi</td></tr>
+        <tr><td>Private Room</td><td>Single</td><td>₹90,000</td><td>All amenities + AC</td></tr>
+        <tr><td>Mess Charges</td><td>—</td><td>₹28,000</td><td>3 meals/day</td></tr>
+      </tbody>
+    </table>
+    <table class="fee-table" id="feeTableBus" style="display:none">
+      <thead><tr><th>Zone</th><th>Route / Area</th><th>Fee / Year</th></tr></thead>
+      <tbody>
+        <tr><td>Zone A (0–10 km)</td><td>Local City Routes</td><td>₹12,000</td></tr>
+        <tr><td>Zone B (10–20 km)</td><td>Suburban Routes</td><td>₹16,000</td></tr>
+        <tr><td>Zone C (20–40 km)</td><td>Outstation Routes</td><td>₹22,000</td></tr>
+        <tr><td>Zone D (40+ km)</td><td>Long Distance</td><td>₹28,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SCHOLARSHIPS -->
+<section id="scholarships" class="reveal" style="background:#FAF7F2;">
+  <div class="text-center">
+    <div class="section-tag">Financial Aid</div>
+    <h2 class="section-title">Scholarships Available</h2>
+    <p class="section-sub">We believe financial constraints should never be a barrier to great education.</p>
+  </div>
+  <div class="scholarship-grid">
+    <div class="scholarship-card"><span class="scholarship-badge badge-merit">Merit</span><div class="scholarship-icon">🥇</div><div class="scholarship-name">Academic Excellence Scholarship</div><div class="scholarship-amount">Up to ₹50,000 / Year</div><div class="scholarship-desc">For students scoring 90%+ in 12th standard. Renewable each year based on academic performance.</div><div class="scholarship-criteria">Criteria: 90%+ in 12th | Renewed annually</div></div>
+    <div class="scholarship-card"><span class="scholarship-badge badge-govt">Govt</span><div class="scholarship-icon">🏛️</div><div class="scholarship-name">Tamil Nadu Govt. Scholarship</div><div class="scholarship-amount">₹75,000 / Year</div><div class="scholarship-desc">State government scheme for SC/ST and OBC students. Full fee waiver for eligible candidates.</div><div class="scholarship-criteria">Criteria: SC/ST/OBC | Income below ₹2.5L</div></div>
+    <div class="scholarship-card"><span class="scholarship-badge badge-sports">Sports</span><div class="scholarship-icon">🏆</div><div class="scholarship-name">Sports Quota Scholarship</div><div class="scholarship-amount">Up to ₹40,000 / Year</div><div class="scholarship-desc">For state and national level sports achievers. Includes coaching support and sports facilities access.</div><div class="scholarship-criteria">Criteria: State/National level achievement</div></div>
+    <div class="scholarship-card"><span class="scholarship-badge badge-merit">Merit</span><div class="scholarship-icon">👩‍💻</div><div class="scholarship-name">Women in STEM Scholarship</div><div class="scholarship-amount">₹30,000 / Year</div><div class="scholarship-desc">Encouraging women students to pursue engineering and technology. Available for all UG programmes.</div><div class="scholarship-criteria">Criteria: Female students | 75%+ in 12th</div></div>
+    <div class="scholarship-card"><span class="scholarship-badge badge-govt">Govt</span><div class="scholarship-icon">💡</div><div class="scholarship-name">Post Matric Scholarship</div><div class="scholarship-amount">₹20,000–₹60,000</div><div class="scholarship-desc">Central government post matric scholarship for economically weaker section students across categories.</div><div class="scholarship-criteria">Criteria: Family income below ₹1L</div></div>
+    <div class="scholarship-card"><span class="scholarship-badge badge-merit">Merit</span><div class="scholarship-icon">🌍</div><div class="scholarship-name">NRI / International Student Aid</div><div class="scholarship-amount">30% Fee Waiver</div><div class="scholarship-desc">Special fee assistance for NRI and international students joining eligible programmes at Excellence College.</div><div class="scholarship-criteria">Criteria: NRI or international passport holder</div></div>
+  </div>
+</section>
+
+<!-- ONLINE PAYMENT -->
+<section id="payment" class="reveal">
+  <div class="text-center">
+    <div class="section-tag">Pay Fees</div>
+    <h2 class="section-title">Online Fee Payment</h2>
+    <p class="section-sub">Secure and instant fee payment via UPI, net banking or card gateway.</p>
+  </div>
+  <div class="payment-box">
+    <div class="form-group"><label>Student ID / Application Number</label><input type="text" placeholder="e.g. EC2025XXXXX"></div>
+    <div class="form-group"><label>Amount to Pay (₹)</label><input type="number" placeholder="e.g. 85000"></div>
+    <div class="form-group"><label>Payment Category</label>
+      <select><option>Tuition Fee</option><option>Hostel Fee</option><option>Exam Fee</option><option>Admission Fee</option><option>Other</option></select>
+    </div>
+    <div style="font-size:0.85rem;font-weight:600;color:#0B1F3A;margin-bottom:10px;">Select Payment Method</div>
+    <div class="payment-methods">
+      <div class="pay-method selected" onclick="selectPayMethod(this)"><div class="pay-icon">📱</div><span>UPI</span></div>
+      <div class="pay-method" onclick="selectPayMethod(this)"><div class="pay-icon">🏦</div><span>Net Banking</span></div>
+      <div class="pay-method" onclick="selectPayMethod(this)"><div class="pay-icon">💳</div><span>Debit Card</span></div>
+      <div class="pay-method" onclick="selectPayMethod(this)"><div class="pay-icon">💳</div><span>Credit Card</span></div>
+    </div>
+    <button class="pay-btn" onclick="this.innerHTML='⏳ Redirecting to gateway...'">🔒 Pay Securely</button>
+    <div class="pay-secure">🔒 256-bit SSL encrypted · Powered by Razorpay / PayU</div>
+  </div>
+</section>
+
+<!-- EVENTS CALENDAR -->
+<section id="events" class="reveal" style="background:#FAF7F2;">
+  <div class="text-center">
+    <div class="section-tag">Campus Life</div>
+    <h2 class="section-title">Events Calendar</h2>
+    <p class="section-sub">Fests, seminars, workshops, sports events and more — stay in the loop.</p>
+  </div>
+  <div class="events-layout">
+    <div class="mini-cal">
+      <div class="cal-header">
+        <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+        <div class="cal-month" id="calMonthLabel">April 2025</div>
+        <button class="cal-nav" onclick="changeMonth(1)">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid">
+        <div class="cal-day-label">Su</div><div class="cal-day-label">Mo</div><div class="cal-day-label">Tu</div>
+        <div class="cal-day-label">We</div><div class="cal-day-label">Th</div><div class="cal-day-label">Fr</div>
+        <div class="cal-day-label">Sa</div>
+      </div>
+    </div>
+    <div class="events-list">
+      <div class="event-item"><div class="event-date-box"><div class="event-date-d">05</div><div class="event-date-m">Apr</div></div><div class="event-info"><div class="event-name">EXCEL FEST 2025 — Annual Cultural Fest</div><div class="event-meta">📍 Main Auditorium · 9 AM – 9 PM</div><span class="event-type type-fest">🎉 Cultural Fest</span></div></div>
+      <div class="event-item"><div class="event-date-box"><div class="event-date-d">12</div><div class="event-date-m">Apr</div></div><div class="event-info"><div class="event-name">AI & ML Workshop — Industry Expert Series</div><div class="event-meta">📍 Seminar Hall B · 10 AM – 4 PM</div><span class="event-type type-workshop">🔧 Workshop</span></div></div>
+      <div class="event-item"><div class="event-date-box"><div class="event-date-d">20</div><div class="event-date-m">Apr</div></div><div class="event-info"><div class="event-name">Internal Assessment Exams — Semester 6</div><div class="event-meta">📍 All Examination Halls · All Day</div><span class="event-type type-exam">📝 Exam</span></div></div>
+      <div class="event-item"><div class="event-date-box"><div class="event-date-d">28</div><div class="event-date-m">Apr</div></div><div class="event-info"><div class="event-name">Inter-College Cricket Tournament</div><div class="event-meta">📍 Sports Ground · 8 AM onwards</div><span class="event-type type-sport">🏏 Sports</span></div></div>
+      <div class="event-item"><div class="event-date-box"><div class="event-date-d">15</div><div class="event-date-m">May</div></div><div class="event-info"><div class="event-name">Campus Recruitment Drive — TCS & Infosys</div><div class="event-meta">📍 Placement Cell · 9 AM – 6 PM</div><span class="event-type type-workshop">💼 Placement</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS & NOTICES -->
+<section id="news" class="reveal">
+  <div class="text-center">
+    <div class="section-tag">Latest</div>
+    <h2 class="section-title">News & Notices</h2>
+  </div>
+  <div class="news-ticker">
+    <span class="ticker-label">Live</span>
+    <div class="ticker-scroll">
+      <div class="ticker-inner">
+        <span>🎓 Admissions open for 2025–26 batch — Apply before 30 June 2025</span>
+        <span>🏆 Excellence College ranked #12 in Tamil Nadu by NIRF 2025</span>
+        <span>📝 Semester 6 Internal Exam schedule released — Check notice board</span>
+        <span>💼 TCS, Infosys, Wipro campus drives announced for May 2025</span>
+        <span>🔬 New AI Research Lab inaugurated by Hon. Vice Chancellor</span>
+        <span>🎓 Admissions open for 2025–26 batch — Apply before 30 June 2025</span>
+        <span>🏆 Excellence College ranked #12 in Tamil Nadu by NIRF 2025</span>
+        <span>📝 Semester 6 Internal Exam schedule released — Check notice board</span>
+        <span>💼 TCS, Infosys, Wipro campus drives announced for May 2025</span>
+        <span>🔬 New AI Research Lab inaugurated by Hon. Vice Chancellor</span>
+      </div>
+    </div>
+  </div>
+  <div class="news-grid">
+    <div class="news-card"><div class="news-img">🏆</div><div class="news-body"><div class="news-meta"><span class="news-category cat-achieve">Achievement</span><span class="news-date">Mar 28, 2025</span></div><div class="news-title">Excellence College Ranked #12 in Tamil Nadu — NIRF 2025</div><div class="news-excerpt">Our college has been ranked among the top engineering institutions in Tamil Nadu in the NIRF 2025 rankings released by the Ministry of Education.</div><a href="#" class="news-read" onclick="return false;">Read More →</a></div></div>
+    <div class="news-card"><div class="news-img">📢</div><div class="news-body"><div class="news-meta"><span class="news-category cat-event">Admissions</span><span class="news-date">Mar 20, 2025</span></div><div class="news-title">Admissions Open for 2025–26 Academic Year</div><div class="news-excerpt">Applications are now open for all UG, PG and Ph.D programmes. Last date to apply is 30th June 2025. Merit-based scholarships available.</div><a href="#" class="news-read" onclick="return false;">Read More →</a></div></div>
+    <div class="news-card"><div class="news-img">🔬</div><div class="news-body"><div class="news-meta"><span class="news-category cat-achieve">Research</span><span class="news-date">Mar 10, 2025</span></div><div class="news-title">New AI & Robotics Research Lab Inaugurated</div><div class="news-excerpt">The state-of-the-art AI Research Lab was inaugurated with GPU clusters and robotics testbeds to support undergraduate and doctoral research.</div><a href="#" class="news-read" onclick="return false;">Read More →</a></div></div>
+  </div>
+</section>
+
+<!-- PLACEMENTS -->
+<section id="placements" class="reveal" style="background:#FAF7F2;">
+  <div class="text-center">
+    <div class="section-tag">Careers</div>
+    <h2 class="section-title">Placements 2024</h2>
+    <p class="section-sub">Our students get placed at the world's leading companies with competitive packages.</p>
+  </div>
+  <div class="placement-stats">
+    <div class="placement-stat"><div class="placement-stat-num">95%</div><div class="placement-stat-label">Overall Placement Rate</div></div>
+    <div class="placement-stat"><div class="placement-stat-num">₹24 LPA</div><div class="placement-stat-label">Highest Package</div></div>
+    <div class="placement-stat"><div class="placement-stat-num">₹7.2 LPA</div><div class="placement-stat-label">Average Package</div></div>
+    <div class="placement-stat"><div class="placement-stat-num">150+</div><div class="placement-stat-label">Companies Visited</div></div>
+  </div>
+  <div class="recruiters-section">
+    <h3>Our Top Recruiters</h3>
+    <div class="recruiters-logos">
+      <div class="recruiter-logo">🔵 TCS</div>
+      <div class="recruiter-logo">🟠 Infosys</div>
+      <div class="recruiter-logo">🟡 Wipro</div>
+      <div class="recruiter-logo">🔴 HCL</div>
+      <div class="recruiter-logo">🟣 Zoho</div>
+      <div class="recruiter-logo">🔵 Cognizant</div>
+      <div class="recruiter-logo">🟠 Accenture</div>
+      <div class="recruiter-logo">⚫ IBM</div>
+      <div class="recruiter-logo">🔵 Capgemini</div>
+      <div class="recruiter-logo">🟢 Amazon</div>
+      <div class="recruiter-logo">🔵 Google</div>
+      <div class="recruiter-logo">🟡 Freshworks</div>
+    </div>
+  </div>
+  <div style="margin-top:40px;">
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:#0B1F3A;margin-bottom:20px;">Student Success Stories</h3>
+    <div class="student-stories">
+      <div class="story-card"><div class="story-head"><div class="story-avatar">AR</div><div><div class="story-name">Arjun Ramesh</div><div class="story-role">Software Engineer</div><div class="story-company">@ Google, Bengaluru</div></div></div><p class="story-quote">"The DSA training and mock interviews at the placement cell made me fully ready for top tech companies. Forever grateful!"</p><div class="story-package">💰 Package: ₹24 LPA | CSE Batch 2024</div></div>
+      <div class="story-card"><div class="story-head"><div class="story-avatar">PK</div><div><div class="story-name">Priya Krishnan</div><div class="story-role">Associate Consultant</div><div class="story-company">@ Accenture, Chennai</div></div></div><p class="story-quote">"My MBA journey at Excellence College gave me the management skills and confidence to crack the Accenture interview in my first attempt."</p><div class="story-package">💰 Package: ₹12 LPA | MBA Batch 2024</div></div>
+      <div class="story-card"><div class="story-head"><div class="story-avatar">SM</div><div><div class="story-name">Surya Mohan</div><div class="story-role">Product Designer</div><div class="story-company">@ Zoho Corp, Chennai</div></div></div><p class="story-quote">"From hackathons to industry visits — every experience prepared me for the professional world. The faculty support was exceptional."</p><div class="story-package">💰 Package: ₹9 LPA | AI&DS Batch 2024</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM + MAP -->
+<section id="contact" class="reveal">
+  <div class="text-center">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">Have a question? Fill the form below and we'll get back to you within 24 hours.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-form">
+      <div style="font-size:0.82rem;font-weight:600;color:#0B1F3A;margin-bottom:10px;">Query Type</div>
+      <div class="query-type-btns">
+        <button class="query-btn active" onclick="setQuery(this)">Admissions</button>
+        <button class="query-btn" onclick="setQuery(this)">Fee Payment</button>
+        <button class="query-btn" onclick="setQuery(this)">Scholarship</button>
+        <button class="query-btn" onclick="setQuery(this)">Hostel</button>
+        <button class="query-btn" onclick="setQuery(this)">Placement</button>
+        <button class="query-btn" onclick="setQuery(this)">General</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name</label><input type="text" id="contactName" placeholder="Your name"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="contactEmail" placeholder="you@email.com"></div>
+      </div>
+      <div class="form-group"><label>Mobile</label><input type="tel" id="contactPhone" placeholder="+91 99999 99999"></div>
+      <div class="form-group"><label>Message</label><textarea id="contactMsg" placeholder="Type your message..." style="min-height:100px;"></textarea></div>
+      <button class="form-submit" onclick="submitContact()">Send Message</button>
+      <div class="form-success" id="contactSuccess">
+        <div class="success-icon">✅</div>
+        <h3>Message Sent!</h3>
+        <p>Our team will contact you within 24 hours.</p>
+      </div>
+    </div>
+    <div class="contact-info">
+      <div class="contact-info-item"><div class="contact-icon">📍</div><div><div class="contact-label">Campus Address</div><div class="contact-value">123, Excellence Road, Nandambakkam<br>Chennai – 600 089, Tamil Nadu</div></div></div>
+      <div class="contact-info-item"><div class="contact-icon">📞</div><div><div class="contact-label">Phone</div><div class="contact-value">+91 99999 99999 (Admissions)<br>+91 88888 88888 (General)</div></div></div>
+      <div class="contact-info-item"><div class="contact-icon">✉️</div><div><div class="contact-label">Email</div><div class="contact-value">admissions@excellencecollege.edu<br>info@excellencecollege.edu</div></div></div>
+      <div class="contact-info-item"><div class="contact-icon">🕐</div><div><div class="contact-label">Office Hours</div><div class="contact-value">Mon – Fri: 9 AM – 5 PM<br>Sat: 9 AM – 1 PM</div></div></div>
+      <div class="social-bar">
+        <a class="social-icon" href="#" title="Facebook">📘</a>
+        <a class="social-icon" href="#" title="Instagram">📸</a>
+        <a class="social-icon" href="#" title="YouTube">▶️</a>
+        <a class="social-icon" href="#" title="LinkedIn">💼</a>
+        <a class="social-icon" href="#" title="Twitter/X">🐦</a>
+      </div>
+      <div class="map-embed" style="margin-top:24px;">
+        <div class="map-placeholder">
+          <span>🗺️</span>
+          <p>Embed Google Map here</p>
+          <p style="font-size:0.75rem;color:#aaa;">Replace with &lt;iframe&gt; from Google Maps</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section style="background:linear-gradient(135deg,#0B1F3A,#1a3a6b);text-align:center;padding:90px 5%;color:#fff;">
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:16px;">Your Future Starts Here</h2>
+  <p style="color:rgba(255,255,255,0.7);margin-bottom:36px;font-size:1rem;">Join thousands of students building their careers at Excellence College.<br>Applications open for the 2025–26 academic year.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+    <a href="#registration" style="background:#C9922A;color:#fff;border:none;padding:15px 36px;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;display:inline-block;">Apply Now</a>
+    <a href="#" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.4);padding:15px 36px;border-radius:8px;font-size:1rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;display:inline-block;">Download Brochure</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#06121F;color:rgba(255,255,255,0.7);padding:50px 5% 28px;">
+  <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px;margin-bottom:40px;">
+    <div>
+      <div style="font-family:'Playfair Display',serif;color:#F0C96B;font-size:1.2rem;margin-bottom:12px;">Excellence College</div>
+      <p style="font-size:0.85rem;line-height:1.7;color:rgba(255,255,255,0.5);">Dedicated to fostering academic excellence, innovation and character since 1995. NAAC A++ accredited institution.</p>
+    </div>
+    <div>
+      <div style="font-size:0.78rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#fff;margin-bottom:16px;">Academics</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+        <li><a href="#courses" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;">Courses</a></li>
+        <li><a href="#syllabus" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;">Syllabus</a></li>
+        <li><a href="#faculty" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;">Faculty</a></li>
+        <li><a href="#" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;">Research</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-size:0.78rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#fff;margin-bottom:16px;">Admissions</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+        <li><a href="#registration" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;">Register</a></li>
+        <li><a href="#eligibility" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;">Check Eligibility</a></li>
+        <li><a href="#fees" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;">Fee Structure</a></li>
+        <li><a href="#scholarships" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;">Scholarships</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-size:0.78rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#fff;margin-bottom:16px;">Contact</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+        <li><a href="#contact" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;">123, College Road</a></li>
+        <li><a href="#contact" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;">Chennai – 600 089</a></li>
+        <li><a href="mailto:info@excellencecollege.edu" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;">info@excellencecollege.edu</a></li>
+        <li><a href="tel:+919999999999" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;">+91 99999 99999</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <span style="font-size:0.82rem;color:rgba(255,255,255,0.35);">© 2025 Excellence College. All rights reserved.</span>
+    <span style="font-size:0.82rem;color:rgba(255,255,255,0.35);">NAAC A++ | ISO 9001:2015 Certified</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20know%20more%20about%20Excellence%20College%20admissions" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner">
+  <p class="cookie-text">We use cookies to improve your experience. By continuing, you agree to our <a href="#">Privacy Policy</a> and <a href="#">Cookie Policy</a>.</p>
+  <div class="cookie-btns">
+    <button class="cookie-decline" onclick="dismissCookie()">Decline</button>
+    <button class="cookie-accept" onclick="dismissCookie()">Accept All</button>
+  </div>
+</div>
+
+<!-- ROOT VARIABLES -->
+<style>
+:root {
+  --navy: #0B1F3A;
+  --gold: #C9922A;
+  --gold-light: #F0C96B;
+  --cream: #FAF7F2;
+  --white: #FFFFFF;
+  --gray: #64748B;
+  --light: #F1F5F9;
+  --text: #1E293B;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); }
+.nav-links-desktop { display: flex; }
+@media (max-width: 900px) { .nav-links-desktop { display: none; } .hamburger { display: flex !important; } }
+</style>
+
+<script>
+// ===== NAV OFFSET FOR STICKY NAV =====
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 80;
+      window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+    }
+  });
+});
+
+// ===== MOBILE DRAWER =====
+function toggleDrawer() {
+  const d = document.getElementById('drawer');
+  const o = document.getElementById('drawerOverlay');
+  const h = document.getElementById('hamburger');
+  d.classList.toggle('open');
+  o.classList.toggle('open');
+  h.classList.toggle('open');
+}
+
+// ===== HERO SLIDER =====
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.slider-dot');
+function goToSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+setInterval(() => goToSlide((currentSlide + 1) % slides.length), 5000);
+
+// ===== GALLERY FILTER =====
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.gal-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+// ===== COURSES FILTER =====
+function filterCourses(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.course-card').forEach(card => {
+    const depts = card.dataset.dept || '';
+    card.style.display = (type === 'all' || depts.includes(type)) ? 'block' : 'none';
+  });
+}
+
+// ===== SEMESTER TABS =====
+function switchSem(btn, dept) {
+  const parent = btn.closest('.syllabus-card');
+  parent.querySelectorAll('.sem-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ===== FEE TABS =====
+function switchFeeTab(tab, btn) {
+  document.querySelectorAll('.fee-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['Ug','Pg','Hostel','Bus'].forEach(t => {
+    const el = document.getElementById('feeTable' + t);
+    if (el) el.style.display = 'none';
+  });
+  const map = { ug: 'Ug', pg: 'Pg', hostel: 'Hostel', bus: 'Bus' };
+  const el = document.getElementById('feeTable' + map[tab]);
+  if (el) el.style.display = 'table';
+}
+
+// ===== ELIGIBILITY CHECKER =====
+function checkEligibility() {
+  const prog = document.getElementById('eligProg').value;
+  const marks = parseFloat(document.getElementById('eligMarks').value);
+  const stream = document.getElementById('eligStream').value;
+  const result = document.getElementById('eligResult');
+  const icon = document.getElementById('eligIcon');
+  const title = document.getElementById('eligTitle');
+  const desc = document.getElementById('eligDesc');
+  if (!prog || isNaN(marks)) {
+    alert('Please fill all fields'); return;
+  }
+  let eligible = false;
+  let requirement = '';
+  if (prog === 'be') { eligible = marks >= 60 && stream === 'science'; requirement = 'Minimum 60% in 12th with PCM (Science stream)'; }
+  else if (prog === 'mba') { eligible = marks >= 50; requirement = 'Minimum 50% in any UG degree'; }
+  else if (prog === 'bba') { eligible = marks >= 55; requirement = 'Minimum 55% in 12th (any stream)'; }
+  else if (prog === 'phd') { eligible = marks >= 55; requirement = 'Minimum 55% in PG degree'; }
+  else if (prog === 'me') { eligible = marks >= 55; requirement = 'Minimum 55% in B.E/B.Tech'; }
+  result.style.display = 'block';
+  if (eligible) {
+    result.className = 'eligibility-result eligible';
+    icon.textContent = '✅';
+    title.textContent = 'You are Eligible!';
+    desc.textContent = `Great news! You meet the eligibility criteria. Requirement: ${requirement}. Apply now to secure your seat.`;
+  } else {
+    result.className = 'eligibility-result not-eligible';
+    icon.textContent = '❌';
+    title.textContent = 'Not Eligible Based on Current Criteria';
+    desc.textContent = `Requirement: ${requirement}. Your score: ${marks}%. Please contact admissions for more options or lateral entry routes.`;
+  }
+}
+
+// ===== PAYMENT METHOD =====
+function selectPayMethod(el) {
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ===== QUERY TYPE =====
+function setQuery(btn) {
+  document.querySelectorAll('.query-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ===== REGISTRATION FORM VALIDATION =====
+function submitRegForm() {
+  let valid = true;
+  const fields = [
+    { id: 'firstName', err: 'firstNameErr', check: v => v.trim().length > 1 },
+    { id: 'lastName', err: 'lastNameErr', check: v => v.trim().length > 1 },
+    { id: 'regEmail', err: 'regEmailErr', check: v => /\S+@\S+\.\S+/.test(v) },
+    { id: 'regPhone', err: 'regPhoneErr', check: v => /\d{10}/.test(v.replace(/\D/g,'')) },
+    { id: 'regProg', err: 'regProgErr', check: v => v !== '' },
+    { id: 'regMarks', err: 'regMarksErr', check: v => v >= 0 && v <= 100 },
+  ];
+  fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    const errEl = document.getElementById(f.err);
+    if (!f.check(el.value)) {
+      el.classList.add('error');
+      errEl.style.display = 'block';
+      valid = false;
+    } else {
+      el.classList.remove('error');
+      errEl.style.display = 'none';
+    }
+  });
+  if (valid) {
+    document.getElementById('regSuccess').style.display = 'block';
+    document.getElementById('regSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+// ===== CONTACT FORM =====
+function submitContact() {
+  const name = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const msg = document.getElementById('contactMsg').value.trim();
+  if (!name || !email || !msg) { alert('Please fill all required fields'); return; }
+  document.getElementById('contactSuccess').style.display = 'block';
+}
+
+// ===== DOCUMENT UPLOAD =====
+function markUploaded(cardId, statusId, input) {
+  if (input.files.length > 0) {
+    document.getElementById(cardId).classList.add('uploaded');
+    document.getElementById(statusId).style.display = 'block';
+  }
+}
+
+// ===== MINI CALENDAR =====
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+let calYear = 2025, calMonth = 3;
+const eventDays = [5, 12, 20, 28];
+function renderCalendar() {
+  document.getElementById('calMonthLabel').textContent = `${months[calMonth]} ${calYear}`;
+  const grid = document.getElementById('calGrid');
+  const labels = grid.querySelectorAll('.cal-day-label');
+  grid.innerHTML = '';
+  labels.forEach(l => grid.appendChild(l.cloneNode(true)));
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const prevDays = new Date(calYear, calMonth, 0).getDate();
+  for (let i = firstDay - 1; i >= 0; i--) {
+    const d = document.createElement('div');
+    d.className = 'cal-day other-month'; d.textContent = prevDays - i;
+    grid.appendChild(d);
+  }
+  const today = new Date();
+  for (let d = 1; d <= daysInMonth; d++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day';
+    if (d === today.getDate() && calMonth === today.getMonth() && calYear === today.getFullYear()) el.classList.add('today');
+    if (eventDays.includes(d)) el.classList.add('has-event');
+    el.textContent = d;
+    grid.appendChild(el);
+  }
+  const remaining = 42 - firstDay - daysInMonth;
+  for (let d = 1; d <= remaining; d++) {
+    const el = document.createElement('div'); el.className = 'cal-day other-month'; el.textContent = d;
+    grid.appendChild(el);
+  }
+}
+function changeMonth(dir) {
+  calMonth += dir;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+}
+renderCalendar();
+
+// ===== BACK TO TOP =====
+window.addEventListener('scroll', () => {
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+});
+
+// ===== COOKIE BANNER =====
+function dismissCookie() {
+  const b = document.getElementById('cookieBanner');
+  b.style.transform = 'translateY(100%)';
+  localStorage.setItem && localStorage.setItem('cookieOk','1');
+}
+setTimeout(() => { document.getElementById('cookieBanner').classList.add('show'); }, 1500);
+
+// ===== SCROLL REVEAL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
